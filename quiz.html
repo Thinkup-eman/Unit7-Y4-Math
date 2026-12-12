@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThinkUp Unit 7 Unit 7 Challenge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Nine short maths games for Year 4 Unit 7 Calculation: missing number puzzles with symbols, estimating and adding or subtracting, the 7 times table, open arrays, multiplying 3-digit numbers, a 16-question challenge, a treasure hunt, a memory match and spot-the-mistake. Children tap a mission, answer questions with new numbers each time and win stars. Looks like a bright cartoon game map in navy, teal and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Layout: a game map. Home = 3x3 mission tiles with stars; a mission opens full width in one panel with a progress bar. One committed light look. */
+:root{--navy:#0F2742;--teal:#1F7A7A;--gold:#E0A21B;--cream:#FFF9EC;--paper:#FFFFFF;--tealtint:#DDF0EE;--goldtint:#FBE9B7;--coral:#E4694A;--good:#2E8B57;--goodtint:#DDF3E4;--badtint:#FBE1DA;
+ --display:'Baloo 2','Trebuchet MS',sans-serif;--body:'Nunito','Segoe UI',Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--navy);font-family:var(--body);font-weight:700;font-size:17px;line-height:1.45;
+ padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:16px}
+.logo{font-family:var(--display);font-weight:800;font-size:26px;background:var(--paper);border:3px solid var(--navy);border-radius:14px;padding:2px 12px;line-height:1.3}
+.logo b{color:var(--gold)}
+h1{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:0 0 16px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);border:3px solid var(--navy);border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 var(--navy);display:grid;gap:4px;align-content:start;min-width:0}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--navy)}
+.tile:focus-visible,button:focus-visible,input:focus-visible,.card:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+.tile .n{font-family:var(--display);font-weight:800;font-size:15px;background:var(--navy);color:var(--gold);border-radius:999px;width:34px;height:34px;display:grid;place-items:center}
+.tile.bonus .n{background:var(--teal);color:#fff}
+.tile h2{font-family:var(--display);font-size:21px;line-height:1.15;margin:4px 0 0}
+.tile .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.tile p{margin:0;font-size:15px;font-weight:600}
+.tile .st{font-size:22px;letter-spacing:2px;color:var(--gold);min-height:28px}
+.tile .st i{font-style:normal;color:#C9D3DC}
+.sect{font-family:var(--display);font-size:22px;margin:26px 0 10px}
+.panel{background:var(--paper);border:3px solid var(--navy);border-radius:22px;box-shadow:0 6px 0 var(--navy);overflow:hidden}
+.pbar{background:var(--teal);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--display);font-weight:800;font-size:20px}
+.pbar button{font-size:15px}
+.prog{height:12px;background:var(--tealtint);border-bottom:3px solid var(--navy)}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.body{padding:18px;display:grid;gap:14px}
+.q{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.25;margin:0}
+.vis{background:var(--cream);border:3px solid var(--navy);border-radius:14px;padding:10px 14px;font-family:var(--display);font-weight:800;font-size:24px;display:grid;gap:6px;justify-items:start}
+.eq{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.opt,button.act{font-family:var(--display);font-weight:800;font-size:22px;color:var(--navy);background:var(--paper);border:3px solid var(--navy);border-radius:14px;padding:10px 12px;cursor:pointer;box-shadow:0 4px 0 var(--navy);min-width:0}
+button.act{font-size:18px;color:#fff;background:var(--teal);padding:8px 18px}
+button.act.alt{background:var(--paper);color:var(--navy)}
+.opt:active,button.act:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.opt.right{background:var(--goodtint);border-color:var(--good)}
+.opt.wrong{background:var(--badtint);border-color:var(--coral)}
+.opt:disabled{cursor:default}
+.fields{display:grid;gap:10px}
+.fld{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--display);font-weight:800;font-size:22px}
+.fld input{font:800 22px var(--display);width:7.5em;max-width:100%;padding:6px 10px;border:3px solid var(--navy);border-radius:12px;background:var(--paper);color:var(--navy)}
+.fld input.right{background:var(--goodtint);border-color:var(--good)}
+.fld input.wrong{background:var(--badtint);border-color:var(--coral)}
+.fb{min-height:30px;font-weight:800;font-size:18px}
+.fb.good{color:var(--good)}.fb.bad{color:#B8402A}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{text-align:center;display:grid;gap:10px;justify-items:center;padding:10px 0}
+.res .big{font-size:56px;letter-spacing:6px;color:var(--gold);line-height:1}
+.res .big i{font-style:normal;color:#C9D3DC}
+.res h3{font-family:var(--display);font-size:28px;margin:0}
+.arr{display:grid;grid-template-columns:auto repeat(var(--c),minmax(70px,auto));gap:0;border:3px solid var(--navy);border-radius:10px;overflow:hidden;font-size:22px}
+.arr div{padding:8px 14px;border:1px solid var(--navy);text-align:center;background:var(--paper)}
+.arr .h{background:var(--goldtint)}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;min-height:84px;border:3px solid var(--navy);border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:22px;box-shadow:0 4px 0 var(--navy);padding:4px}
+.card.up{background:var(--paper);color:var(--navy)}
+.card.ok{background:var(--goodtint);color:var(--good);border-color:var(--good);box-shadow:none}
+@media(max-width:420px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.card{font-size:19px}}
+/* treasure */
+.keys{display:flex;gap:6px;flex-wrap:wrap;font-size:30px;align-items:center}
+.keys span{opacity:.25;filter:grayscale(1)}.keys span.on{opacity:1;filter:none}
+.conf{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:20}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.conf{animation:none;display:none}.prog i{transition:none}}
+.foot{margin-top:20px;font-size:14px;font-weight:600}
+svg.sy{width:1.15em;height:1.15em;vertical-align:-.2em}
+#back,#hm{display:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header><span class="logo">Think<b>Up</b></span><h1>Unit 7 · Unit 7 Challenge</h1></header>
+<p class="sub">Calculation · Year 4. You can play again, and the numbers change each time.</p>
+<div id="home" hidden></div>
+<div id="play"></div>
+<p class="foot">Works on a phone, a tablet and a computer.</p>
+</div>
+
+<script>
+const ONLY='m6';
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const SYM={star:'<polygon points="12,2 15,9 22,9.5 17,14.5 18.5,22 12,18 5.5,22 7,14.5 2,9.5 9,9" fill="#E0A21B"/>',
+ tri:'<polygon points="12,3 22,21 2,21" fill="#E4694A"/>',circ:'<circle cx="12" cy="12" r="9.5" fill="#1F7A7A"/>',
+ sq:'<rect x="3" y="3" width="18" height="18" rx="2" fill="#6A5ACD"/>',dia:'<polygon points="12,2 22,12 12,22 2,12" fill="#2E8B57"/>'};
+const sy=k=>'<svg class="sy" viewBox="0 0 24 24" aria-label="'+k+'" role="img">'+SYM[k].replace(/\/>/g,' stroke="#0F2742" stroke-width="1.6" stroke-linejoin="round"/>')+'</svg>';
+const NAMES={star:'star',tri:'triangle',circ:'circle',sq:'square',dia:'diamond'};
+/* distinct distractors */
+function mc(q,right,wrongs,hint,vis){const w=[...new Set(wrongs.map(String))].filter(x=>x!==String(right)).slice(0,3);let i=1;while(w.length<3){const c=String(+right+i*(i%2?1:-1)*pick([1,10]));if(c!==String(right)&&!w.includes(c)&&+c>=0)w.push(c);i++}
+ return{t:'mc',q,vis,opts:shuffle([String(right),...w]),ans:String(right),hint}}
+function num(q,ans,hint,vis,unit){return{t:'multi',q,vis,fields:[{l:'',a:ans,u:unit||''}],hint}}
+function multi(q,fields,hint,vis){return{t:'multi',q,vis,fields,hint}}
+const eqrow=(...p)=>'<div class="eq">'+p.join(' ')+'</div>';
+/* ---------- generators (every answer is computed) ---------- */
+function gMissing(){const k=rnd(0,4);
+ if(k===0){const a=rnd(3,9)*5,t=pick([100,50,60,90]),ans=t-a;if(ans<=0)return gMissing();return num('Find the missing number.',ans,t+' − '+a+' = '+ans+'. Count on from '+a+' to '+t+'.',eqrow(a,'+','<b>?</b>','=',t))}
+ if(k===1){const s=rnd(4,12)*2,c=rnd(2,s/2-1);return multi('Each symbol stands for a number. Find both numbers.',[{l:sy('star')+' =',a:s/2},{l:sy('circ')+' =',a:s/2-c}],'Two stars make '+s+', so one star is '+s+' ÷ 2 = '+(s/2)+'. Then '+(s/2)+' − '+sy('circ')+' = '+c+'.',eqrow(sy('star'),'+',sy('star'),'=',s)+eqrow(sy('star'),'−',sy('circ'),'=',c))}
+ if(k===2){const p=rnd(2,6),chg=rnd(1,4),note=p+chg;return multi('At the shop. I pay for one pen with a $'+note+' note and get $'+chg+' change. How much does one pen cost? How much do two pens cost?',[{l:'one pen costs $',a:p},{l:'two pens cost $',a:p*2}],'The $'+note+' note buys the pen and leaves $'+chg+' change. $'+note+' − $'+chg+' = $'+p+'.',eqrow('$'+note,'−',sy('sq')+' (one pen)','=','$'+chg+' change'))}
+ if(k===3){const a=rnd(11,29)*10+rnd(1,9),b=rnd(2,9)*10+rnd(1,9),t=a+b;return num('Find the missing number.',b,t+' − '+a+' = '+b+'. Subtract to find the missing part.',eqrow(a,'+','<b>?</b>','=',t))}
+ const t=rnd(6,12)*10,d=pick([10,20,30]);if(t-d<=0)return gMissing();const big=(t+d)/2;if(big!==Math.floor(big))return gMissing();
+ return multi('A blue ribbon and a red ribbon are '+t+' cm long together. The blue ribbon is '+d+' cm longer than the red one. How long is each?',[{l:'blue',a:big,u:'cm'},{l:'red',a:big-d,u:'cm'}],'Take '+d+' away: '+t+' − '+d+' = '+(t-d)+', then ÷ 2 = '+(big-d)+' for red. Blue = '+(big-d)+' + '+d+' = '+big+'.',eqrow(sy('sq')+' (blue)','+',sy('circ')+' (red)','=',t+' cm')+eqrow(sy('sq')+' (blue)','−',sy('circ')+' (red)','=',d+' cm'))}
+function gEst(){const k=rnd(0,3),r100=n=>Math.round(n/100)*100;
+ if(k===0){const a=rnd(210,880),b=rnd(120,690);if(a%100===50||b%100===50)return gEst();const e=r100(a)+r100(b),x=a+b;return mc('Round to the nearest 100 to estimate '+a+' + '+b+'.',e,[e+100,e-100,e+200],a+' rounds to '+r100(a)+' and '+b+' rounds to '+r100(b)+'. '+r100(a)+' + '+r100(b)+' = '+e+'.')}
+ if(k===1){const a=rnd(300,950),b=rnd(120,a-100),x=a-b;return num('Calculate '+a+' − '+b+'. Use any method.',x,a+' − '+b+' = '+x+'. You can count up from '+b+' to '+a+'.')}
+ if(k===2){const a=rnd(210,880),b=rnd(120,690),x=a+b;return num('Calculate '+a+' + '+b+'.',x,a+' + '+b+' = '+x+'. Add hundreds, tens, then ones, and regroup when you need to.')}
+ const a=rnd(300,900),b=rnd(110,490),x=a+b,bad=x-pick([100,100,10]);const e=r100(a)+r100(b);if(Math.abs(bad-e)<150&&Math.abs(bad-e)<Math.abs(x-e))return gEst();
+ return mc('Ali says '+a+' + '+b+' = '+F(bad)+'. Use an estimate. Is he right?','No, it should be '+x,['Yes, he is right','No, it should be '+(x+100),'No, it should be '+(x-bad+x+10)],'Estimate: '+r100(a)+' + '+r100(b)+' = '+e+'. '+F(bad)+' is too far from '+e+', so Ali is wrong. '+a+' + '+b+' = '+x+'.')}
+function g7(){const k=rnd(0,3),n=rnd(2,10);
+ if(k===0)return num('7 × '+n+' = ?',7*n,'Count in sevens: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.');
+ if(k===1){const p=7*rnd(2,10);return num(p+' ÷ 7 = ?',p/7,'Use the 7 times table backwards: 7 × '+(p/7)+' = '+p+'.')}
+ if(k===2){const m=pick([4,6,8,9]);return multi('7 is 5 + 2. Use 5 × '+m+' and 2 × '+m+' to find 7 × '+m+'.',[{l:'5 × '+m+' =',a:5*m},{l:'2 × '+m+' =',a:2*m},{l:'7 × '+m+' =',a:7*m}],'Add the two answers: '+5*m+' + '+2*m+' = '+7*m+'.')}
+ const w=rnd(3,12);return num('There are 7 days in a week. How many days are in '+w+' weeks?',7*w,w+' × 7 = '+7*w+'.',null,'days')}
+function g2d(){const t=rnd(2,6)*10+rnd(3,9),m=pick([3,4,5,6,7,8]),tens=Math.floor(t/10)*10,o=t%10,k=rnd(0,1);
+ if(k===0)return{t:'multi',q:'Decompose '+t+' = '+tens+' + '+o+' to work out '+m+' × '+t+'.',vis:'<div class="arr" style="--c:2"><div class="h">×</div><div class="h">'+tens+'</div><div class="h">'+o+'</div><div class="h">'+m+'</div><div>?</div><div>?</div></div>',fields:[{l:m+' × '+tens+' =',a:m*tens},{l:m+' × '+o+' =',a:m*o},{l:m+' × '+t+' =',a:m*t}],hint:m+' × '+tens+' = '+m*tens+' and '+m+' × '+o+' = '+m*o+'. Add: '+m*tens+' + '+m*o+' = '+m*t+'.'};
+ const est=m*(Math.round(t/10)*10);return multi('Estimate first (round to the nearest 10). Then calculate '+t+' × '+m+'.',[{l:'estimate',a:est},{l:'exact',a:t*m}],t+' rounds to '+Math.round(t/10)*10+'. '+Math.round(t/10)*10+' × '+m+' = '+est+'. Exact: '+tens+' × '+m+' + '+o+' × '+m+' = '+m*tens+' + '+m*o+' = '+t*m+'.')}
+function g3d(){const k=rnd(0,2);
+ if(k===0){const h=rnd(1,6),t=rnd(1,9),o=rnd(1,9),m=pick([3,4,5,6,7,8]),n=h*100+t*10+o;return{t:'multi',q:'Decompose '+n+' = '+h*100+' + '+t*10+' + '+o+' to work out '+m+' × '+n+'.',fields:[{l:m+' × '+h*100+' =',a:m*h*100},{l:m+' × '+t*10+' =',a:m*t*10},{l:m+' × '+o+' =',a:m*o},{l:'total =',a:m*n}],hint:'Add the three parts: '+m*h*100+' + '+m*t*10+' + '+m*o+' = '+m*n+'.'}}
+ if(k===1){const a=pick([3,4,6,7,8,9]),b=pick([3,4,6,7,8,9]),h=pick([2,3,4,6,7,8]);const p=a*b;return multi('Use the fact '+a+' × '+b+' = '+p+' to help you.',[{l:a*100+' × '+b+' =',a:p*100},{l:a+' × '+b*100+' =',a:p*100}].slice(0,1).concat([{l:a+' × '+b*100+' =',a:p*100}]),a+' × '+b+' = '+p+', so '+a*100+' × '+b+' is '+p+' hundreds = '+p*100+'.')}
+ const n=rnd(112,489),m=pick([3,4,5,6,7,8]),e=Math.round(n/10)*10*m,x=n*m;return mc('Which is the best estimate for '+n+' × '+m+'? Round to the nearest 10.',e,[e+m*10,e-m*10,e*10],n+' rounds to '+Math.round(n/10)*10+'. Multiply: '+Math.round(n/10)*10+' × '+m+' = '+e+'.')}
+function gHard(){const k=rnd(0,2);
+ if(k===0){const d=shuffle([2,3,4,5,6,7,8,9]).slice(0,4);let best=0,bp='';const P=(a,p=[])=>a.length?a.flatMap((x,i)=>P(a.filter((_,j)=>j!==i),[...p,x])):[p];P(d).forEach(p=>{const v=(p[0]*100+p[1]*10+p[2])*p[3];if(v>best){best=v;bp=p[0]+''+p[1]+p[2]+' × '+p[3]}});
+  return{t:'multi',q:'Use each digit card once. Make a 3-digit number and a 1-digit number to multiply. What is the largest product?',vis:'Cards: '+d.join(' · '),fields:[{l:'largest product =',a:best}],hint:'Put the biggest digit as the 1-digit multiplier, and the others in order of size: '+bp+' = '+F(best)+'.',hard:true}}
+ if(k===1){const s=rnd(3,6)*100+pick([40,60,80]),d=pick([20,40,60,80]);if((s+d)/2!==Math.floor((s+d)/2))return gHard();const A=(s+d)/2,B=(s-d)/2;
+  return{t:'multi',q:'A '+NAMES.star+' and a '+NAMES.tri+' stand for numbers. Find each number.',vis:eqrow(sy('star'),'+',sy('tri'),'=',s)+eqrow(sy('star'),'−',sy('tri'),'=',d),fields:[{l:sy('star')+' =',a:A},{l:sy('tri')+' =',a:B}],hint:s+' − '+d+' = '+(s-d)+', then ÷ 2 = '+B+' for the triangle. Star = '+B+' + '+d+' = '+A+'.',hard:true}}
+ const x=rnd(30,90),m=pick([4,5,6,7]),sub=pick([12,18,24,36]),r=x*m-sub;
+ const o=num('I think of a number. I multiply it by '+m+'. Then I subtract '+sub+'. My answer is '+r+'. What was my number?',x,'Work backwards: '+r+' + '+sub+' = '+(r+sub)+', then '+(r+sub)+' ÷ '+m+' = '+x+'.');o.hard=true;return o}
+function gMistake(){const who=shuffle(['Sam','Pia','Banko','Guss']).slice(0,3),bi=rnd(0,2),k=rnd(0,2),items=[];
+ const mk=()=>{ if(k===0){const a=rnd(11,29)*10+rnd(1,9),b=rnd(21,59)*3,x=a+b;return{s:a+' + '+b,x}} if(k===1){const m=pick([6,7,8,9]),n=rnd(3,12);return{s:'7 × '+n,x:7*n,m}} const a=rnd(20,95),m=pick([3,4,5,6,7]);return{s:a+' × '+m,x:a*m}};
+ const claims=who.map((w,i)=>{const c=mk();const wrong=i===bi;const shown=wrong?c.x+pick([-10,-1,1,10,-100].filter(d=>c.x+d>0)):c.x;return{w,s:c.s,shown,x:c.x,wrong}});
+ const b=claims[bi];
+ return{t:'mc',q:'Three children solved a calculation. One of them made a mistake. Who?',vis:claims.map(c=>'<div>'+c.w+': '+c.s+' = '+F(c.shown)+'</div>').join(''),opts:who.slice(),ans:b.w,hint:'Check each one. '+b.w+' wrote '+b.s+' = '+F(b.shown)+', but '+b.s+' = '+F(b.x)+'.',then:{l:'Correct answer: '+b.s+' =',a:b.x}}}
+const GENS={m:gMissing,e:gEst,s:g7,a:g2d,b:g3d};
+/* ---------- missions ---------- */
+const MISSIONS=[
+ {id:'m1',n:1,k:'Missing numbers',h:'Missing Number Detective',d:'Find the value of each symbol and each unknown price.',build:()=>Array.from({length:8},gMissing)},
+ {id:'m2',n:2,k:'Add and subtract',h:'Estimate and Calculate',d:'Round to estimate, then add and subtract with regrouping.',build:()=>Array.from({length:8},gEst)},
+ {id:'m3',n:3,k:'Times table of 7',h:'Seven Rocket',d:'7 × facts, division facts and 7 = 5 + 2.',build:()=>Array.from({length:10},g7)},
+ {id:'m4',n:4,k:'2-digit × 1-digit',h:'Open Array Builder',d:'Decompose the 2-digit number and multiply each part.',build:()=>Array.from({length:6},g2d)},
+ {id:'m5',n:5,k:'3-digit × 1-digit',h:'Big Multiplier',d:'Use known facts and decompose 3-digit numbers.',build:()=>Array.from({length:6},g3d)},
+ {id:'m6',n:6,k:'Final test · 16 questions',h:'Unit 7 Challenge',d:'Every idea in Unit 7, with 3 hard ones. Can you get 3 stars?',build:()=>{const q=[];['m','m','e','e','e','s','s','s','a','a','a','b','b'].forEach(k=>q.push(GENS[k]()));return q.concat([gHard(),gHard(),gHard()])}},
+ {id:'m7',n:7,bonus:1,k:'Collect 8 keys',h:'Treasure Hunt',d:'Answer a question at each station to find the treasure.',keys:1,build:()=>['m','e','s','a','b','m','e','s'].map(k=>GENS[k]())},
+ {id:'m8',n:8,bonus:1,k:'Match the pairs',h:'Memory Match',d:'Flip the cards and match each fact with its answer.',memory:1},
+ {id:'m9',n:9,bonus:1,k:'Who made a mistake?',h:'Spot the Mistake',d:'Find who made a mistake and say the correct answer.',build:()=>Array.from({length:6},gMistake)}];
+/* ---------- storage ---------- */
+let STARS={};try{STARS=JSON.parse(localStorage.getItem('tu_y4u7')||'{}')}catch(e){}
+function saveStars(id,s){if((STARS[id]||0)<s){STARS[id]=s;try{localStorage.setItem('tu_y4u7',JSON.stringify(STARS))}catch(e){}}}
+const starsHTML=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<22;i++){const e=document.createElement('div');e.className='conf';e.textContent=['⭐','🎉','✨','🌟'][i%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+/* ---------- home ---------- */
+function home(){$('#play').hidden=true;$('#home').hidden=false;
+ const tile=m=>'<button class="tile'+(m.bonus?' bonus':'')+'" data-m="'+m.id+'"><span class="n">'+m.n+'</span><span class="k">'+m.k+'</span><h2>'+m.h+'</h2><p>'+m.d+'</p><span class="st" aria-label="'+(STARS[m.id]||0)+' of 3 stars">'+starsHTML(STARS[m.id]||0)+'</span></button>';
+ $('#home').innerHTML='<div class="grid">'+MISSIONS.filter(m=>!m.bonus).map(tile).join('')+'</div><h2 class="sect">Bonus games</h2><div class="grid">'+MISSIONS.filter(m=>m.bonus).map(tile).join('')+'</div>';
+ document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash=b.dataset.m})}
+/* ---------- quiz engine ---------- */
+let M,Q,idx,score,done,keys;
+function startQuiz(m){M=m;Q=m.build();idx=0;score=0;done=false;keys=0;showQ()}
+const chrome=(inner,pct)=>'<div class="panel"><div class="pbar"><span>'+M.n+' · '+M.h+'</span><button class="act alt" id="back">Home</button></div><div class="prog"><i style="width:'+pct+'%"></i></div><div class="body">'+inner+'</div></div>';
+function bind(){const b=$('#back');if(b)b.onclick=()=>{location.hash='home'}}
+function showQ(){const q=Q[idx],pct=Math.round(idx/Q.length*100);done=false;
+ let h='<div class="row" style="justify-content:space-between"><b>Question '+(idx+1)+' of '+Q.length+(q.hard?' · Challenge':'')+'</b>'+(M.keys?'<span class="keys" aria-label="Keys found">'+Array.from({length:8},(_,i)=>'<span class="'+(i<keys?'on':'')+'">🔑</span>').join('')+'</span>':'')+'</div><p class="q">'+q.q+'</p>'+(q.vis?'<div class="vis">'+q.vis+'</div>':'');
+ if(q.t==='mc')h+='<div class="opts">'+q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div>';
+ else h+='<div class="fields">'+q.fields.map((f,i)=>'<label class="fld">'+f.l+' <input id="f'+i+'" inputmode="numeric" autocomplete="off" aria-label="'+(f.l.replace(/<[^>]+>/g,'')||'answer')+'"> '+(f.u||'')+'</label>').join('')+'</div><div class="row"><button class="act" id="chk">Check</button></div>';
+ h+='<div class="fb" id="fb" aria-live="polite"></div><div class="row"><button class="act" id="nx" hidden>'+(idx+1<Q.length?'Next':'See my stars')+'</button></div>';
+ $('#play').innerHTML=chrome(h,pct);bind();
+ if(q.t==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ansMC(b));
+ else{$('#chk').onclick=checkNum;document.querySelectorAll('.fld input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')checkNum()}));$('#f0').focus()}
+ $('#nx').onclick=next}
+function fb(t,c){const f=$('#fb');f.textContent=t;f.className='fb '+c}
+function ansMC(b){if(done)return;const q=Q[idx],ok=q.opts[+b.dataset.i]===q.ans;
+ if(q.then&&ok){document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===q.ans)x.classList.add('right')});
+  Q[idx]=Object.assign({},q,{t:'multi',q:q.q+' ✓ '+q.ans+' made the mistake.',fields:[q.then],opts:null,then:null,mist:true});const ny=Q[idx];
+  const w=document.createElement('div');w.className='fields';w.innerHTML='<label class="fld">'+q.then.l+' <input id="f0" inputmode="numeric" autocomplete="off"></label><div class="row"><button class="act" id="chk">Check</button></div>';
+  $('.opts').after(w);$('#chk').onclick=checkNum;$('#f0').addEventListener('keydown',e=>{if(e.key==='Enter')checkNum()});$('#f0').focus();fb('Yes! Now write the correct answer.','good');return}
+ done=true;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===q.ans)x.classList.add('right')});
+ if(ok){score++;if(M.keys)keys++;b.classList.add('right');fb('✓ Correct!'+(M.keys?' You found a key.':''),'good')}else{b.classList.add('wrong');fb('Not this time. '+q.hint,'bad')}
+ $('#nx').hidden=false;$('#nx').focus()}
+function checkNum(){if(done)return;const q=Q[idx];let all=true;const ins=[...document.querySelectorAll('.fld input')];
+ for(const i of ins){if(!i.value.trim()){fb('Fill in every box first.','bad');i.focus();return}}
+ q.fields.forEach((f,i)=>{const v=ins[i].value.replace(/[\s,]/g,'');const ok=+v===f.a&&/^\d+$/.test(v);ins[i].className=ok?'right':'wrong';if(!ok)all=false;ins[i].readOnly=true});
+ done=true;if(all){score++;if(M.keys)keys++;fb('✓ Correct!'+(M.keys?' You found a key.':''),'good')}else fb('Not yet. '+q.hint+' (Right answer: '+q.fields.map(f=>F(f.a)).join(', ')+')','bad');
+ const c=$('#chk');if(c)c.hidden=true;$('#nx').hidden=false;$('#nx').focus()}
+function next(){idx++;if(idx<Q.length)showQ();else finish()}
+function finish(){const p=score/Q.length,s=p>=.9?3:p>=.7?2:p>=.4?1:0;saveStars(M.id,s);if(s>=2)confetti();
+ const msg=s===3?'Brilliant! Full marks or nearly.':s===2?'Well done! Try again for 3 stars.':s===1?'Good try. Play again to get more stars.':'Keep practising. Play again: the numbers will change.';
+ $('#play').innerHTML=chrome('<div class="res"><h3>'+(M.keys&&keys===8?'🏆 You found the treasure!':'Mission complete')+'</h3><div class="big" aria-label="'+s+' of 3 stars">'+starsHTML(s)+'</div><p>You got <b>'+score+' out of '+Q.length+'</b>. '+msg+'</p><div class="row"><button class="act" id="again">Play again</button><button class="act alt" id="hm">Home</button></div></div>',100);
+ $('#again').onclick=()=>startQuiz(M);$('#hm').onclick=()=>{location.hash='home'};bind()}
+/* ---------- memory ---------- */
+function startMemory(m){M=m;const pairs=[];const used=new Set();while(pairs.length<8){const k=rnd(0,3);let a,b;
+  if(k===0){const n=rnd(3,10);a='7 × '+n;b=String(7*n)}else if(k===1){const n=rnd(3,10);a=(7*n)+' ÷ 7';b=String(n)}else if(k===2){const x=pick([3,4,6,7,8,9]),y=pick([3,4,6,7,8,9]);a=x*100+' × '+y;b=F(x*y*100)}else{const x=rnd(2,9)*10,y=pick([3,4,5,6]);a=x+' × '+y;b=String(x*y)}
+  if(!used.has(b)&&!used.has(a)){used.add(a);used.add(b);pairs.push([a,b])}}
+ const cards=shuffle(pairs.flatMap((p,i)=>[{t:p[0],i},{t:p[1],i}]));let open=[],found=0,moves=0,lock=false;
+ function draw(){$('#play').innerHTML=chrome('<p>Flip two cards. Match each calculation with its answer.</p><div class="mem">'+cards.map((c,j)=>'<button class="card'+(c.up?' up':'')+(c.ok?' ok':'')+'" data-j="'+j+'" aria-label="'+(c.up||c.ok?c.t:'hidden card')+'">'+(c.up||c.ok?c.t:'?')+'</button>').join('')+'</div><div class="fb" id="fb" aria-live="polite">Moves: '+moves+' · Pairs: '+found+' / 8</div>',found/8*100);bind();
+  document.querySelectorAll('.card').forEach(b=>b.onclick=()=>flip(+b.dataset.j))}
+ function flip(j){const c=cards[j];if(lock||c.up||c.ok)return;c.up=true;open.push(j);draw();
+  if(open.length===2){moves++;const[a,b]=open;if(cards[a].i===cards[b].i){cards[a].ok=cards[b].ok=true;cards[a].up=cards[b].up=false;found++;open=[];draw();
+    if(found===8){const s=moves<=11?3:moves<=16?2:1;saveStars(M.id,s);confetti();setTimeout(()=>{$('#play').innerHTML=chrome('<div class="res"><h3>All pairs found!</h3><div class="big">'+starsHTML(s)+'</div><p>You needed <b>'+moves+' moves</b>.</p><div class="row"><button class="act" id="again">Play again</button><button class="act alt" id="hm">Home</button></div></div>',100);$('#again').onclick=()=>startMemory(M);$('#hm').onclick=()=>{location.hash='home'};bind()},600)}}
+   else{lock=true;setTimeout(()=>{cards[a].up=cards[b].up=false;open=[];lock=false;draw()},900)}}}
+ draw()}
+/* ---------- router ---------- */
+function route(){const id=ONLY;const m=MISSIONS.find(x=>x.id===id);
+ if(!m){home();return}
+ $('#home').hidden=true;$('#play').hidden=false;m.memory?startMemory(m):startQuiz(m)}
+route();
+</script>
+</body>
+</html>
